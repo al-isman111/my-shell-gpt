@@ -1,0 +1,27 @@
+{
+    "name": "Shell GPT Environment",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    
+    "features": {
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/node:1": {}
+    },
+
+    "postCreateCommand": "pip install --upgrade pip && pip install shell-gpt rich pygments",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    },
+
+    "portsAttributes": {
+        "5000": {
+            "label": "Shell GPT API",
+            "onAutoForward": "notify"
+        }
+    }
+}
